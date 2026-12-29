@@ -541,9 +541,10 @@
       .cloud-grid {
         display: grid;
         grid-template-columns: 1fr 1.1fr;
-        gap: clamp(28px, 4vw, 64px);
+        gap: 12px clamp(28px, 4vw, 64px);
         align-items: center;
       }
+      .cloud-copy { grid-row: span 2; }
       .cloud-label {
         color: var(--primary);
         font: 600 .81rem/1.5 var(--font-mono);
@@ -570,8 +571,63 @@
       }
       .cloud-art {
         width: 100%;
+        max-width: 510px;
+        justify-self: center;
         color: var(--primary);
         background: radial-gradient(ellipse, #113551, transparent 71%);
+      }
+      .cloud-services {
+        --service-gap: clamp(8px, 1vw, 14px);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--service-gap);
+        text-align: center;
+      }
+      .cloud-services > div {
+        display: grid;
+        gap: 12px var(--service-gap);
+      }
+      .cloud-services > div:last-child {
+        grid-column: span 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cloud-services dt {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #a9bbd5;
+        font: 500 .78rem/1.4 var(--font-mono);
+      }
+      .cloud-services dt::before, .cloud-services dt::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #30435c;
+      }
+      .cloud-services dd {
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+        padding: 15px 2px;
+        background: #10223a;
+        border: 1px solid #243951;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+      .cloud-services svg {
+        width: 28px;
+        height: 28px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .cloud-services > div:first-child dd {
+        color: var(--primary);
+        background: #0e2d36;
+        border-color: #235154;
       }
       @media (max-width: 860px) {
         .cloud-grid {
@@ -579,6 +635,7 @@
           max-width: 540px;
           text-align: center;
         }
+        .cloud-copy { grid-row: auto; margin-bottom: 16px; }
         .cloud-copy h2 { font-size: clamp(1.85rem, 8vw, 2.75rem); }
         .cloud-copy h2 + p { margin-inline: auto; }
       }
@@ -595,6 +652,10 @@
         .logo { font-size: 1.25rem; }
         .console-link { font-size: .8rem; padding: 8px 11px; }
         .cta-group .btn, .cloud-copy .btn { padding: 12px 16px; font-size: .9rem; }
+      }
+      @media (max-width: 420px) {
+        .cloud-services dt { font-size: .72rem; gap: 5px; }
+        .cloud-services dd { font-size: .875rem; padding: 12px 2px; }
       }
     </style>
   </head>
@@ -950,10 +1011,10 @@
       <div class="container cloud-grid" id="cloud-backups">
         <div class="cloud-copy">
           <p class="cloud-label">Deployster Cloud</p>
-          <h2 id="cloud-title">Apps on your VPS.<br /><span>Backups off-site.</span></h2>
+          <h2 id="cloud-title">Your VPS,<br /><span>Your rules</span></h2>
           <p>
-            Keep an encrypted copy of your data in the cloud and restore it to
-            another connected server when you need it.
+            Deploy to your own servers with Deployster. Choose what
+            Deployster Cloud manages for you.
           </p>
           <a class="btn btn-glow" href="https://cloud.deployster.io/">
             Explore Deployster Cloud <span aria-hidden="true">→</span>
@@ -1038,6 +1099,35 @@
             <circle cy="13" r="5" fill="#0d4259"/>
           </g>
         </svg>
+
+        <dl class="cloud-services">
+          <div>
+            <dt>Available</dt>
+            <dd>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+              Backup
+            </dd>
+          </div>
+          <div>
+            <dt>On the roadmap</dt>
+            <dd>
+              <svg viewBox="0 0 24 24" color="#89caff" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>
+              </svg>
+              Databases
+            </dd>
+            <dd>
+              <svg viewBox="0 0 24 24" color="#bba7ff" aria-hidden="true">
+                <path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/>
+              </svg>
+              Apps
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
 
